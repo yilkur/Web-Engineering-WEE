@@ -1,6 +1,6 @@
 /*
   Author: Yilmaz Kurnazcan
-  Last modified: 02.11.2026
+  Last modified: 09.11.2026
 */
 
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
@@ -210,6 +210,34 @@ input[type="submit"]:hover {
 
 input[type="submit"]:active {
   transform: translateY(0);
+}
+
+#result {
+  display: flex;
+  flex-direction: column;
+  max-width: 24rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius);
+  animation: fade-in 0.5s ease-out;
+}
+
+#result[hidden] {
+  display: none;
+}
+
+#bmi-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--color-primary);
 }
 
 /* Tables */

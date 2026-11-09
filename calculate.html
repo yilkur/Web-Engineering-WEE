@@ -1,6 +1,6 @@
 <!--
   Author: Yilmaz Kurnazcan
-  Last modified: 02.11.2026
+  Last modified: 09.11.2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIBE - Vitality, Intake, Body, Exercise</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script src="js/calculate-bmi.js" defer></script>
 </head>
 
 <body>
@@ -36,6 +36,11 @@
       <input required type="text" id="height" name="height" placeholder="Height in cm">
       <input type="submit" value="Calculate BMI">
     </form>
+
+    <p id="result" hidden>
+      Your BMI
+      <strong id="bmi-value"></strong>
+    </p>
   </main>
 
 </body>
