@@ -1,6 +1,6 @@
 <!--
   Author: Yilmaz Kurnazcan
-  Last modified: 09.11.2026
+  Last modified: 16.11.2026
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -9,38 +9,73 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIBE - Vitality, Intake, Body, Exercise</title>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/calculate-bmi.js" defer></script>
 </head>
 
 <body>
-  <header>
-    <nav>
-      <a class="logo" href="index.html">VIBE</a>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="calculate.html" aria-current="page">Calculate BMI</a></li>
-        <li><a href="categories.html">BMI Categories</a></li>
-        <li><a href="statistics.html">BMI Statistics</a></li>
-      </ul>
+  <header class="sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-md bg-primary" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">VIBE</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+          aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav ms-auto gap-1 pt-2 pt-md-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="calculate.html" aria-current="page">Calculate BMI</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="categories.html">BMI Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="statistics.html">BMI Statistics</a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <h1>Please fill the form to calculate the BMI</h1>
+  <main class="container my-4 my-md-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6 col-xl-5">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-3 p-md-5">
+            <h1 class="h2 fw-bold text-primary-emphasis mb-1">Calculate your BMI</h1>
+            <p class="text-body-secondary mb-4">Please fill the form to calculate the BMI</p>
 
-    <form id="calculate-bmi">
-      <label for="weight">Weight (kg):</label>
-      <input required type="text" id="weight" name="weight" placeholder="Weight in kg">
-      <label for="height">Height (cm):</label>
-      <input required type="text" id="height" name="height" placeholder="Height in cm">
-      <input type="submit" value="Calculate BMI">
-    </form>
+            <form id="calculate-bmi" class="needs-validation" novalidate>
+              <div class="form-floating mb-3">
+                <input required type="number" class="form-control" id="weight" name="weight"
+                  placeholder="Weight in kg" min="1" max="500" step="any">
+                <label for="weight">Weight (kg)</label>
+                <div class="invalid-feedback">Please enter a weight between 1 and 500 kg.</div>
+              </div>
+              <div class="form-floating mb-4">
+                <input required type="number" class="form-control" id="height" name="height"
+                  placeholder="Height in cm" min="50" max="300" step="any">
+                <label for="height">Height (cm)</label>
+                <div class="invalid-feedback">Please enter a height between 50 and 300 cm.</div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill">Calculate BMI</button>
+            </form>
 
-    <p id="result" hidden>
-      Your BMI
-      <strong id="bmi-value"></strong>
-    </p>
+            <div id="result" class="alert alert-primary text-center rounded-4 mt-4 mb-0" hidden>
+              <div class="small fw-semibold text-uppercase">Your BMI</div>
+              <div id="bmi-value" class="display-4 fw-bold"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
 </body>
