@@ -4,6 +4,7 @@
 ._*
 
 .idea/
+*.iml
 .vscode/
 *.swp
 *~
