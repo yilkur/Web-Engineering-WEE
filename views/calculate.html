@@ -1,6 +1,6 @@
 <!--
   Author: Yilmaz Kurnazcan
-  Last modified: 23.11.2026
+  Last modified: 01.12.2026
 -->
 
 <div class="row justify-content-center">
@@ -30,6 +30,19 @@
           <div class="small fw-semibold text-uppercase">Your BMI</div>
           <div id="bmi-value" class="display-4 fw-bold"></div>
         </div>
+
+        <!-- shown after a calculation: optionally save it as a measurement -->
+        <form id="save-measurement" class="needs-validation mt-4" novalidate hidden>
+          <div class="form-floating mb-3">
+            <input required type="text" class="form-control" id="user" name="user" placeholder="User"
+              pattern="\S+" maxlength="50" autocomplete="username">
+            <label for="user">User</label>
+            <div class="invalid-feedback">Please enter your user name (without spaces).</div>
+          </div>
+          <button type="submit" class="btn btn-outline-primary btn-lg w-100 rounded-pill">Save measurement</button>
+        </form>
+
+        <div id="save-feedback" class="alert rounded-4 mt-3 mb-0" role="status" hidden></div>
       </div>
     </div>
   </div>

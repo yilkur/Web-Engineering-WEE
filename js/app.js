@@ -1,6 +1,6 @@
 /*
   Author: Yilmaz Kurnazcan
-  Last modified: 23.11.2026
+  Last modified: 01.12.2026
 */
 
 page.base('/vibe')
@@ -115,6 +115,21 @@ page('/statistics', async () => {
   setJSONLD('WebPage', {
     name: 'Statistics',
     url: 'http://localhost/vibe/statistics',
+  })
+})
+
+page('/measurements', async () => {
+  await loadView('/vibe/views/measurements.html')
+  const { loadMeasurements } = await import('/vibe/js/measurements.js')
+  loadMeasurements()
+  setMeta(
+    'Measurements – VIBE',
+    'All saved measurements with date, user, height, weight and the resulting BMI.',
+    'http://localhost/vibe/measurements',
+  )
+  setJSONLD('WebPage', {
+    name: 'Measurements',
+    url: 'http://localhost/vibe/measurements',
   })
 })
 

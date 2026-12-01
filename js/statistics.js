@@ -1,6 +1,6 @@
 /*
   Author: Yilmaz Kurnazcan
-  Last modified: 23.11.2026
+  Last modified: 01.12.2026
 */
 
 import { fetchJson } from './api.js'
@@ -11,7 +11,7 @@ export const loadStatistics = async () => {
 
   const formatValue = value => value?.toFixed(1) ?? '-'
 
-  const countries = await fetchJson('statistics.json')
+  const countries = await fetchJson('statistics')
 
   countries.forEach(country => {
     const item = templateEl.content.cloneNode(true)

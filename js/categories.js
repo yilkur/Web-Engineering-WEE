@@ -1,6 +1,6 @@
 /*
   Author: Yilmaz Kurnazcan
-  Last modified: 23.11.2026
+  Last modified: 01.12.2026
 */
 
 import { fetchJson } from './api.js'
@@ -16,7 +16,7 @@ export const loadCategories = async () => {
 
   const tableBodyEl = document.querySelector('#categories tbody')
 
-  const entries = await fetchJson('categories.json')
+  const entries = await fetchJson('categories')
   let previousCategory = null
 
   entries.forEach(entry => {
